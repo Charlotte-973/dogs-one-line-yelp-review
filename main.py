@@ -48,6 +48,12 @@ Revision (v1 -> v2), per the judge brief:
   front, verdict before the reason) reads in fewer characters and
   the smell-of-home reason gets the last word, unexplained, the way
   a dog would leave it.
+
+Revision (v2 -> v3), verification pass:
+- Re-ran the entry twice into fresh output dirs: byte-identical
+  output, final line unchanged at 141 characters.
+- Split the file write into write_entry() so main() only resolves
+  the output directory; behaviour and output are identical.
 """
 
 import os
@@ -59,11 +65,14 @@ LINE = (
 )
 
 
-def main() -> None:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+def write_entry(output_dir: str) -> None:
     os.makedirs(output_dir, exist_ok=True)
     with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
+
+
+def main() -> None:
+    write_entry(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 
 
 if __name__ == "__main__":
